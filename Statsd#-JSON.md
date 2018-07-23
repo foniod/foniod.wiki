@@ -25,7 +25,7 @@ The description of fields:
  * `measurement`: the numeric value for the metric
  * `tags`: a list of tags that can be used to provide additional context about a metric.
 
-The key for tags also encodes type information in the `_type` suffix. The keys and type annotations are more or less free form, and instead of machine types, refer to semantic types. Ie. an IP4 address is `_ip` instead of `u32`, a port number is `_port` instead of u16, and so on.
+The key for tags also encodes type information in the `_type` suffix. The keys and type annotations are more or less free form, and instead of machine types, refer to semantic types. Ie. an IP4 address is `_ip` instead of `u32`, a port number is `_port` instead of `u16`, and so on.
 
 It is expected that the backend contains logic to handle some of the type annotations in its aggregation logic, and is be able to handle new additions gracefully.
 
