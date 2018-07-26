@@ -1,4 +1,4 @@
-The following measurements were done on an 8-core `Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz`, Arch Linux, and `ingraind` @ https://github.com/redsift/ingraind/commit/43281a70ca0d9cbf8cf2177dbf744c3bb1469d4d.
+The following measurements were done on an 8-core `Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz`, Arch Linux, and `ingraind` @ [43281a7](https://github.com/redsift/ingraind/commit/43281a70ca0d9cbf8cf2177dbf744c3bb1469d4d).
 
 The following command will produce the raw output:
 
