@@ -9,7 +9,7 @@ The following command will produce the raw output:
          AWS_INTERVAL=30 \
          DNS_IF=wlp61s0 \
          RUST_BACKTRACE=1 ./target/release/ingraind & sleep 5 \
-    && (top -b -d 1 |grep ingraind) >top_log & \
+    && (top -b -d 2 |grep ingraind) >top_log & \
     iperf3 -t 10 -b 10M -c localhost > iperf_log \
     && sleep 1 && iperf3 -t 10 -b 100M -c localhost >>iperf_log \
     && sleep 1 && iperf3 -t 10 -b 1000M -c localhost >>iperf_log \
