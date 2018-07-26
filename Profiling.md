@@ -10,10 +10,15 @@ If running in a container, the recommended way is to start `ingraind`, then atta
     sudo perf record -a -p `pgrep ingraind`
 
 Looking at the results in this scenario is a bit tricky, because we will need to tell `perf` where the binaries are located to resolve the symbols.
-This can be done by starting an `ingraind` container on the box that we're using for analysis (if different from the system where we collected the data), then using the merged overlay filesystem as a base for symbol resolution. Not as bad as it sounds:
 
-    docker run -d --rm --name ingraind -it ingraind /bin/sh
-    CONTAINER_HASH=$(docker inspect ingraind |grep MergedDir |sed 's;.*: "\(.*\)",;\1;')
+This can be done by starting an `ingraind` container on the box that we're using for analysis (if different from the system where we collected the data), then using the merged overlay filesystem as a base for symbol resolution. Note, **you will need to use the same container version**, as the symbols **will** change between builds.
+
+This can be easily done like so:
+
+    export VERSION=sha256_of_profiled_container
+    docker run -d --rm --name ingraind -it ingraind:$VERSION /bin/sh
+
+    export CONTAINER_HASH=$(docker inspect ingraind |grep MergedDir |sed 's;.*: "\(.*\)",;\1;')
     sudo perf report -f -i perf.data_docker --symfs /var/lib/docker/overlay2/$CONTAINER_HASH/merged
 
 After you're done, you can shut down the container.
