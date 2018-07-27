@@ -1,8 +1,11 @@
+## During development
 The recommended way to profile `ingraind` binaries is using `perf`.
 The default `--release` builds are not stripped, therefore it should be easy to analyse the results.
 
     sudo perf record ./target/release/ingraind
     sudo perf report
+
+## Docker
 
 If running in a container, the recommended way is to start `ingraind`, then attach `perf`, and look the results off the box.
 
@@ -24,3 +27,21 @@ This can be easily done like so:
 After you're done, you can shut down the container.
 
     docker stop ingraind
+
+## Stat
+To get detailed stats about the execution of `ingraind`, you can `perf stat` like so:
+
+    $ perf stat -a -p `pgrep ingraind`
+
+    Performance counter stats for process id '28037':
+
+       3593.405601      cpu-clock (msec)          #    0.114 CPUs utilized
+           147,307      context-switches          #    0.041 M/sec
+             1,611      cpu-migrations            #    0.448 K/sec
+                60      page-faults               #    0.017 K/sec
+     6,076,570,590      cycles                    #    1.691 GHz
+     4,317,115,815      instructions              #    0.71  insn per cycle
+       788,078,499      branches                  #  219.312 M/sec
+        29,054,771      branch-misses             #    3.69% of all branches
+
+      31.398821987 seconds time elapsed
