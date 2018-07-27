@@ -20,3 +20,4 @@ To access the function execution details, the `PT_REGS_*` macros can be used.
 `PT_REGS_PARM1` would retrieve the first argument to the traced function in a
 kprobe, while `PT_REGS_RC` will be able to access the return code of the
 function in a kretprobe.
+
