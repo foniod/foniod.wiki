@@ -26,7 +26,7 @@ Looking through the logs, we can see that CPU use follows bandwidth:
  | 1000M     | 32%   |
  | 10000M    | 98%   |
 
-![](https://bricks.redsift.cloud/reusable/d3-rs-lines.png?_datum=[{%22l%22:10,%22v%22:1},{%22l%22:100,%22v%22:4},{%22l%22:1000,%22v%22:32},{%22l%22:10000,%22v%22:98}]&curve=curveMonotoneX&scale=2.0)
+![](https://bricks.redsift.cloud/reusable/d3-rs-lines?_datum=[{%22l%22:10,%22v%22:1},{%22l%22:100,%22v%22:4},{%22l%22:1000,%22v%22:32},{%22l%22:10000,%22v%22:98}]&curve=curveMonotoneX&scale=2.0)
 
 
 This is test only measures the TCPv4 throughput of the one process, but gives a good idea about scaling.
