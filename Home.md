@@ -17,3 +17,4 @@ Technical information about EBPF modules:
 Some development tips & tricks:
  * [Profiling](Profiling)
  * [Performance measurements](Performance)
+ * [Internals](Internals): Build, runtime, perf_event, ELF parsing details
