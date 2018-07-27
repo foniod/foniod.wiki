@@ -55,30 +55,21 @@ made, in order:
     
 ## Perf Events
 
-In the BPF probes, the `bpf_perf_event_output` call will send the data to
-userspace. There's a copy that will happen here, into the ring buffer.
+Ingraind uses the [perf_event_open
+(2)](http://man7.org/linux/man-pages/man2/perf_event_open.2.html) interface to
+communicate with the kernel's BPF VM.
 
-The userspace needs to set up the `BPF_MAP_PERF_EVENT_ARRAY` before initialising
-the program, and call `bpf_perf_event_open` with a callback, CPU ID, and some
-other things. This call will allocate a `perf_reader`, that then needs to be
-`free`'d eventually.
+The BPF modules will access the `perf_event` ring buffers through a `BPF_MAP`
+structure of type `BPF_MAP_PERF_EVENT_ARRAY`. The maps contain an `fd` that is
+keyed by the CPU id. Technically, multiple strategies are allowed for keying
+this map, but the most popular looks like setting up a separate ring buffer for
+every online single CPU.
 
-The userspace view into the `BPF_MAP_PERF_EVENT_ARRAY` will contain these
-`perf_reader`s as values, keyed by e.g. the CPU IDs.
+Events are consumed using an `epoll_wait` loop, and read until exhaustion. The
+benefit of a single `epoll_wait` loop is that all the complex logic behind
+initialisation of different grains ultimately ends up allowing notifications
+through a single `fd`, including all network, and even `perf_event` buffers.
 
-These `perf_reader`s need to be `perf_reader_poll`'d periodically, and the
-`perf_reader` will call the callbacks passed in at initialisation.
-
-Therefore, there's a `perf_reader` and an associated ringbuffer *per CPU*, *per
-PID*, or other meaningful categorisation for the usecase.
-
-Per-CPU aggregation is meaningful when monitoring an entire system. The
-perf_event output in this case is necessarily bound to CPUs, therefore it makes
-sense to use CPU-local ring buffers to maximise throughput.
-
-Per-PID aggregation are useful when running process/socket-specific tracers. The
-performance implication of this strategy is unclear at this point.
-    
 ## ELF parsing
 
 A thing to note here before I get into this, is how state is managed in the BPF
