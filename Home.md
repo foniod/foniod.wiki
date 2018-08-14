@@ -8,6 +8,7 @@ Information about available grains:
  * [TCPv4](./Grains:-TCPv4)
  * [TLS](./Grains:-TLS)
  * [UDP](./Grains:-UDP)
+ * [Files](./Grains:-Files)
  
 Technical information about EBPF modules:
  * [Kprobe](./EBPF:-Kprobe)
