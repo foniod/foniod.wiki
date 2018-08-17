@@ -1,7 +1,10 @@
 Welcome to the ingraind wiki!
 
 This place should help you get familiar with how `ingraind` works.
-For easier navigation, there are a few sections, as well as assorted thoughts in the root folder.
+For easier navigation, there are a few sections, as well as assorted thoughts in
+the root folder.
+
+[Configuration](./Configuration)
 
 Information about available grains:
  * [DNS](./Grains:-DNS)
