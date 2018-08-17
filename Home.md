@@ -11,9 +11,7 @@ Information about available grains:
  * [Files](./Grains:-Files)
  
 Technical information about EBPF modules:
- * [Kprobe](./EBPF:-Kprobe)
- * [Socket](./EBPF:-Socket-Filter)
- * [XDP](./EBPF:-XDP)
+ * [Kprobe](./EBPF:-Intro)
 
 Some development tips & tricks:
  * [Profiling](./Profiling)
