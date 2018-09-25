@@ -14,7 +14,7 @@ Information about available grains:
  * [Files](./Grains:-Files)
  
 Technical information about EBPF modules:
- * [eBPF into](./EBPF:-Intro)
+ * [eBPF intro](./EBPF:-Intro)
 
 Some development tips & tricks:
  * [Profiling](./Profiling)
