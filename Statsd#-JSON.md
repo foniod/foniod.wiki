@@ -41,3 +41,10 @@ pub mod kind {
     pub const [HISTOGRAM](https://docs.datadoghq.com/developers/dogstatsd/data_types/#histograms): Kind = 8;
 }
 ```
+
+Kind      | Description                         |
+==========|=====================================|
+COUNTER   | Counts of events at T               |
+GAUGE     | Value of metric at T                |
+METER     | Rate of events at T, d(COUNTER)/dt  |
+HISTOGRAM | Derive count, avg, max, 95%         |
