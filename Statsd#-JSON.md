@@ -42,9 +42,9 @@ pub mod kind {
 }
 ```
 
-Kind      | Description                         |
-==========|=====================================|
-COUNTER   | Counts of events at T               |
-GAUGE     | Value of metric at T                |
-METER     | Rate of events at T, d(COUNTER)/dt  |
-HISTOGRAM | Derive count, avg, max, 95%         |
+|Kind      | Description                         |
+|----------|-------------------------------------|
+|COUNTER   | Counts of events at T               |
+|GAUGE     | Value of metric at T                |
+|METER     | Rate of events at T, d(COUNTER)/dt  |
+|HISTOGRAM | Derive count, avg, max, 95%         |
