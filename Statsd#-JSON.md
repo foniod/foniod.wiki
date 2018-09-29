@@ -30,15 +30,15 @@ The key for tags also encodes type information in the `_type` suffix. The keys a
 It is expected that the backend contains logic to handle some of the type annotations in its aggregation logic, and is be able to handle new additions gracefully.
 
 The `kind` bitfield is defined like so, with values corresponding to their StatsD definition. It is a bitfield because one metric could be aggregated in different ways, but not all of those might make sense.
-The `METER` type means "rate of events over time":
+The defined kinds closely follow the [StatsD definitions](](https://docs.datadoghq.com/developers/dogstatsd/data_types/):
 
 ```
 pub mod kind {
     pub type Kind = u16;
-    pub const [COUNTER](https://docs.datadoghq.com/developers/dogstatsd/data_types/#counters): Kind = 1;
-    pub const [GAUGE](https://docs.datadoghq.com/developers/dogstatsd/data_types/#gauges): Kind = 2;
+    pub const COUNTER: Kind = 1;
+    pub const GAUGE: Kind = 2;
     pub const METER: Kind = 4;
-    pub const [HISTOGRAM](https://docs.datadoghq.com/developers/dogstatsd/data_types/#histograms): Kind = 8;
+    pub const HISTOGRAM: Kind = 8;
 }
 ```
 
